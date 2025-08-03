@@ -1,0 +1,693 @@
+/* ============ Estilo para la pantalla de carga =========== */
+/* ============ Estilo para la pantalla de carga =========== */
+.loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgb(255, 255, 255);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px; /* Añadido para evitar que el contenido toque los bordes en móviles */
+  box-sizing: border-box;
+  z-index: 9999; /* asegúrate que esté por encima de todo */
+  text-align: center; /* Alinea el texto centrado */
+}
+
+/* Para que el encabezado no sea muy grande en pantallas pequeñas */
+.loading-screen h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+/* La imagen ajusta su tamaño automáticamente, pero puedes limitar su ancho */
+.loading-screen img {
+  max-width: 80%; /* Hace que la imagen no ocupe más del 80% del ancho del contenedor */
+  height: auto;
+  width: 300px;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Media query para pantallas menores a 600px */
+@media (max-width: 600px) {
+  .loading-screen h2 {
+    font-size: 1.5rem; /* Reduce tamaño en móviles */
+  }
+  .loading-screen img {
+    max-width: 70%; /* Ajusta aún más en pantallas pequeñas */
+  }
+}
+/* ============ Estilo para la pantalla de carga =========== */
+/* ============ Estilo para la pantalla de carga =========== */
+
+
+
+
+    body {
+      background: black;
+      margin: 0;
+      font-family: 'Fira Code', monospace;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+
+/* ============ Estilo para el header =========== */
+/* ============ Estilo para el header =========== */
+    header {
+      position: relative;
+      height: 300px; /* ajusta según tu diseño */
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Estilo para la cara de Anonymous */
+    .anonymous-face {
+      position: relative;
+      z-index: -199;
+      width: 300px; /* ajusta según necesites */
+      height: auto;
+    }
+
+    .falling-numbers {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none; /* para que no bloqueen interacción */
+    }
+
+    .falling-number {
+      position: absolute;
+      top: -50px;
+      font-size: 45px;
+      font-weight: bolder;
+      font-family: 'Fira Code', monospace;
+      /* Verde brillante con un toque oscuro */
+      color: #18c618a5; /* Un verde brillante oscuro */
+      /* Sombra para profundidad */
+      text-shadow: 
+          2px 2px 4px rgba(0, 0, 0, 0.7),
+          0 0 10px rgba(51, 255, 51, 0.6);
+      opacity: 0.9;
+      will-change: top, opacity;
+      animation: fall 2s linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(400px);
+        opacity: 0;
+      }
+    }
+/* ============ Estilo para el header =========== */
+/* ============ Estilo para el header =========== */
+
+
+
+    
+/* ============ Estilo para el menú de opciones =========== */
+/* ============ Estilo para el menú de opciones =========== */
+/* Contenedor principal centrado */
+  .navigation-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 50px;
+  }
+
+  /* Estilo para el menú con animación de aparecer desde abajo */
+  .menu-box {
+    background: linear-gradient(135deg, #000000, #000000, #000000);    
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
+    width: 300px;
+    max-width: 90%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    /* Animación para aparecer desde abajo */
+    opacity: 0;
+    transform: translateY(50px);
+    animation: slideIn 1s forwards;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative; /* Para que pueda posicionarse sticky en modo móvil */
+  }
+
+  /* Animación keyframes */
+  @keyframes slideIn {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Efecto hover en el rectángulo */
+  .menu-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 30px rgba(2, 117, 14, 0.8);
+  }
+
+  /* Estilo para los enlaces */
+  .menu-link {
+    display: block;
+    padding: 15px;
+    text-align: center;
+    color: #e0e0e0;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #36970c, #000000, #235605);
+    border: 2px solid transparent;
+    transition: background-color 0.3s, border-color 0.3s, transform 0.2s;
+  }
+
+  /* Hover en los enlaces */
+  .menu-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: #40ff00;
+    transform: scale(1.05);
+  }
+
+  /* Opcional: estilos para un efecto más misterioso */
+  .menu-link:active {
+    transform: scale(0.98);
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+
+  /* Estilo para el menú sticky en scroll */
+/* Estilo para el botón toggle en la esquina superior derecha */
+.toggle-btn {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+      background: linear-gradient(135deg, #36970c, #000000, #235605);
+
+  color: #fff;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  z-index: 1001;
+  font-size: 16px;
+}
+
+/* Estilo para el menú sticky en la esquina superior derecha */
+.sticky-menu {
+  position: fixed;
+  top: 50px; /* debajo del botón */
+  right: 10px;
+  width: 150px;
+  z-index: 1000;
+  flex-direction: column;
+  background: linear-gradient(135deg, #000000, #000000, #000000);
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.7);
+  opacity: 0;
+  visibility: hidden; /* para ocultar sin ocupar espacio */
+  transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
+  display: flex;
+}
+
+/* Mostrar u ocultar el menú */
+.sticky-active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Opcional: estilos para los enlaces del menú */
+.menu-link {
+  color: #fff;
+  padding: 8px 12px;
+  text-decoration: none;
+  margin: 4px 0;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.menu-link:hover {
+  background-color: rgba(255,255,255,0.1);
+}
+/* ============ Estilo para el menú de opciones =========== */
+/* ============ Estilo para el menú de opciones =========== */
+
+/* ============ Estilo para la carta =========== */
+/* ============ Estilo para la carta =========== */
+/* Sección de la carta */
+    .card-section {
+      opacity: 0; /* inicial oculto */
+      transform: translateX(-100px); /* desde la izquierda */
+      transition: opacity 1s ease, transform 1s ease;
+      max-width: 600px;
+      margin: 50px auto;
+      background: linear-gradient(135deg, #076107, #000000, #0a7104);
+      padding: 20px;
+      border-radius: 10px;
+      justify-content: center;
+      text-align: center;
+      color: rgb(255, 255, 255);
+      width: 300px;
+      
+    }
+
+    /* Clase que se añadirá al hacer scroll para activar la animación */
+    .card-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Estilo del botón */
+    .enter-button {
+      display: block;
+    padding: 15px;
+    text-align: center;
+    color: #e0e0e0;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #ae0f0f, #000000, #ae0f0f);
+    border: 2px solid transparent;
+    transition: background-color 0.3s, border-color 0.3s, transform 0.2s;
+  }
+
+    /* Opcional: cambiar estilo al pasar mouse */
+    .enter-button:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-color: #f23228;
+      transform: scale(1.05);
+    }
+
+      
+/* ============ Estilo para la carta =========== */
+/* ============ Estilo para la carta =========== */
+
+
+
+
+/* ============ Estilo para detalles de sorteo=========== */
+/* ============ Estilo para detalles de sorteo=========== */
+
+#ticketSection h1 {
+  color: rgb(254, 254, 254);
+  text-align: center;
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+/* Estilo para detalles de sorteo */
+.details {
+    background-image: url(/images/background-details.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    height: 500px;
+    margin-bottom: 50px;
+    color: white;
+    position: relative;
+    padding: 3px;
+    box-sizing: border-box;
+}
+
+
+.prizes-date {
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  
+}
+
+/* Estilo actualizado para la clase .prize */
+.prize {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    font-size: 80px;
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-weight: bold;
+    color: #ffd700;
+    text-shadow: 
+        2px 2px 4px rgba(0, 0, 0, 0.7),
+        4px 4px 8px rgba(0, 0, 0, 0.4);
+    padding: 20px;
+    border-radius: 10px;
+    
+}
+
+/* Lista en la esquina inferior izquierda */
+.prizes-container {
+    position: absolute;
+    bottom: 10px;
+    left: 1px;
+    max-width: 400px;
+    max-height: 150px;
+    background: #0000009b;
+}
+
+.prizes-list {
+    margin-bottom: 8px;
+    font-size: 1.2rem;
+    color: rgb(255, 255, 255);
+    font-weight: bold;
+    font-family:Verdana, Geneva, Tahoma, sans-serif;
+    width: 380px;
+    line-height: 20px;
+}
+
+/* Opcional: quitar los estilos de lista en li si preferir */
+
+/* ============ Estilo para detalles de sorteo=========== */
+/* ============ Estilo para detalles de sorteo=========== */
+
+
+/* ============ Estilo para el formulario =========== */
+/* ============ Estilo para el formulario =========== */
+  /* Tipografía moderna */
+
+
+/* Título */
+h2 {
+  text-align: center;
+  font-size: 2em;
+  color: white;
+  margin-bottom: 20px;
+}
+
+/* Control de cantidad */
+/* Contenedor principal para mayor estilo */
+.ticket-selection {
+  max-width: 600px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #36970c, #000000, #235605);
+  padding: 30px;
+  border: solid;
+  border-color: rgb(247, 247, 247);
+  border-radius: 20px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+/* TITULO DE ELECCION TICKETS */
+.ticket-selection h2{
+  color: rgb(255, 255, 255);
+}
+/* Control de tickets */
+
+/* Control de tickets */
+.tickets-control {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Estilo para los botones de incremento y decremento */
+#incrementBtn, #decrementBtn {
+  background: linear-gradient(135deg, #36970c, #000000, #235605);
+  border: none;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  font-size: 1.8em;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  font-weight: bold;
+}
+
+/* Efecto en hover para botones */
+#incrementBtn:hover, #decrementBtn:hover {
+  background: linear-gradient(135deg, #3c3b3b, #000000);
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+/* Input de número */
+#ticketCount {
+  width: 80px;
+  height: 60px;
+  font-size: 1.8em;
+  text-align: center;
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Enfocado en input */
+#ticketCount:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 8px rgba(102, 126, 234, 0.6);
+}
+
+/* ======= BOTONES DE INCREMENTAR Y DISMINUIR ================= */
+/* ======= BOTONES DE INCREMENTAR Y DISMINUIR ================= */
+
+#ticketCount {
+  width: 80px;
+  height: 50px;
+  font-size: 1.5em;
+  text-align: center;
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  transition: border-color 0.3s;
+}
+
+#ticketCount:focus {
+  border-color: #000000;
+  outline: none;
+}
+
+/* Botones rápidos */
+.quick-buttons {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 20px;
+  margin-top: 15px;
+}
+
+/* Estilo para los botones de incremento y decremento */
+.quick-buttons button {
+  background: linear-gradient(135deg, #36970c, #000000, #235605);
+  border: none;
+  border-radius: 20%;
+  width: 60px;
+  height: 60px;
+  font-size: 1.8em;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  font-weight: bold;
+}
+
+/* Efecto en hover para botones */
+.quick-buttons button:hover {
+  background: linear-gradient(135deg, #3c3b3b, #000000);
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+
+
+/* Resumen */
+.selection-summary {
+  background: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+}
+
+.selection-summary h3 {
+  margin-top: 0;
+  text-align: center;
+  color: #333;
+}
+
+/* Botón comprar */
+#buyTicketsBtn {
+  width: 100%;
+  padding: 15px;
+  font-size: 1.2em;
+  border: n;
+  border-radius: 10px;
+    background: linear-gradient(135deg, #36970c, #000000, #235605);
+
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+#buyTicketsBtn:hover {
+    border-color: #40ff00;
+ 
+}
+
+/* Estilos para el resto del formulario ... (igual que antes, ajustando si quieres) */
+
+
+  /* Hidden sections */
+  #purchaseForm, #paymentSection, #confirmationPopup {
+    display: none;
+    max-width: 800px;
+    margin: 20px auto;
+    background-color: #000000;
+    color: rgb(255, 255, 255);
+    padding: 20px;
+    border-radius: 8px;
+  }
+  h2 {
+    margin-top: 0;
+  }
+  input[type="text"], input[type="email"], input[type="tel"], select {
+    width: 100%;
+    padding: 8px;
+    margin: 8px 0 16px 0;
+    box-sizing: border-box;
+  }
+  label {
+    font-weight: bold;
+  }
+  .payment-methods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .payment-method {
+    flex: 1 1 45%;
+    background-color: #2b2b2b;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    color: rgb(255, 255, 255);
+  }
+  .payment-method:hover {
+    background-color: #d0d0d0;
+    color: black;
+  }
+  #paymentDetails {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: #f0f0f0;
+    color: black;
+    border-radius: 6px;
+  }
+  
+
+
+#uploadProof {
+  margin-top: 20px;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+#proofFile {
+  display: none; /* Ocultamos el input original */
+}
+
+/* Estilo para la etiqueta que actúa como botón */
+.custom-file-label {
+  display: inline-block;
+  padding: 12px 24px;
+    background: linear-gradient(135deg, #aeab0f95, #000000, #9b9d0c80);
+  
+  color: #fff;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.custom-file-label:hover {
+  background-color: #afbd35; /* tono más oscuro en hover */
+  transform: translateY(-2px);
+}
+
+/* Opcional: Mostrar el nombre del archivo seleccionado */
+#fileName {
+  margin-top: 10px;
+  font-style: italic;
+  font-size: 14px;
+  color: #333;
+}
+
+
+
+
+
+
+
+  #submitOrder {
+    display: block;
+    margin-top: 20px;
+    padding: 12px;
+    width: 100%;
+    font-size: 1.2em;
+    background: linear-gradient(135deg, #ae0f0f, #000000, #ae0f0f);
+    color: white;
+    border: solid;
+    border-radius: 8px;
+    border-color: #ae0f0f;
+    cursor: pointer;
+  }
+  #submitOrder:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+      border-color: #f23228;
+      transform: scale(1.05);
+    }
+  /* Confirmation popup styles */
+  #confirmationPopup {
+  display: none; /* Hidden initially */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+#popupMessage {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+  button.closePopup {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color:#007bff;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+  }
+  button.closePopup:hover {
+    background-color:#0056b3;
+  }
+/* ============ Estilo para el formulario =========== */
+/* ============ Estilo para el formulario =========== */

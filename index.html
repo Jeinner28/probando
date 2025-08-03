@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css">
+  <title>Document</title>
+</head>
+<body>
+  
+    <!-- 
+    <div id="loading" class="loading-screen">
+        <h2>PREPARADO PARA HACER DINERO <br><br> BE READY TO MAKE MONEY</h2>
+        <img id="loadingImage" src="/images/logo.png" alt="Cargando..." />
+    </div>
+    -->
+
+<header>
+  <div class="falling-numbers"></div>
+  <!-- Aquí tu imagen de anonymous -->
+  <img src="/images/header2.png" alt="Anonymous" class="anonymous-face" />
+</header>
+
+
+
+<!-- MENÚ DE OPCIONES -->
+<!-- Botón toggle -->
+<button class="toggle-btn" id="toggleBtn">Menú</button>
+
+<!-- Menú sticky en esquina inferior derecha -->
+<div class="sticky-menu" id="stickyMenu">
+  <a href="#inicio" class="menu-link">Inicio</a>
+  <a href="#jugadores-top" class="menu-link">Jugadores Top</a>
+  <a href="#enviar-mensaje" class="menu-link">Enviar un mensaje</a>
+  <a href="#soporte" class="menu-link">Soporte</a>
+</div>
+
+
+
+<!-- Menú original centrado -->
+<div class="navigation-container">
+  <div class="menu-box" id="menuBox">
+    <a href="#inicio" class="menu-link">Inicio</a>
+    <a href="#jugadores-top" class="menu-link">Jugadores Top</a>
+    <a href="#enviar-mensaje" class="menu-link">Enviar un mensaje</a>
+    <a href="#soporte" class="menu-link">Soporte</a>
+  </div>
+</div>
+<!-- FIN DE MENÚ DE OPCIONES -->
+
+
+
+
+
+<!-- Nueva sección de la carta -->
+<!-- Nueva sección de la carta -->
+<div id="cardSection" class="card-section">
+  <h2>Sorteo #1 - Cash es king</h2>
+  <p>🏆Ganador del sorteo: $4.000 USD 💸💎💵<br>
+<br>
+🥇Jugador top: $1.000 USD💸💎💵<br>
+<br>
+🥈5 tickets premiados: $300 USD💸💎💵</p>
+  <a href="#a" class="enter-button" id="showTicketsBtn">VER SORTEO</a>
+</div>
+
+
+
+
+
+
+
+<!-- Sección del código de compra de tickets inicialmente oculta -->
+<div id="ticketSection" style="display:none;">
+  
+  <h1>SORTEO #1 - Cash es king</h1>
+  <div class="details">
+    <div class="prizes-date">
+        <p> Lotería SUPERGANA - DOMINGO 30 Noviembre </p>
+    </div>
+    <h2 class="prize">$4.000USD <br></h2>
+    
+    <!-- Contenedor de la lista en la esquina inferior izquierda -->
+    <div class="prizes-container">
+        <ul>
+            <li class="prizes-list">
+                Participante con más tickets $1.000USD
+            </li>
+            <li class="prizes-list">
+                5 tickets premiados $300USD
+            </li>
+            <li class="prizes-list">
+                Premios especiales y mucho más
+            </li>
+        </ul>
+    </div>
+</div>
+
+
+  
+
+  <div class="ticket-selection">
+  <h2>Elige tus tickets</h2>
+  <div class="tickets-control">
+    <button id="decrementBtn">-</button>
+    <input type="number" id="ticketCount" min="1" max="10000" value="1" />
+    <button id="incrementBtn">+</button>
+
+  </div>
+  <div class="quick-buttons">
+    <button data-value="5">5</button>
+    <button data-value="10">10</button>
+    <button data-value="20">20</button>
+    <button data-value="50">50</button>
+  </div>
+  <div class="selection-summary" id="selectionSummary">
+    <h3>Resumen</h3>
+    <p id="ticketsSelected">Tickets: 1</p>
+    <p id="usdPrice">USD: $1.00</p>
+    <p id="vesPrice">VES: Bs. 140</p>
+  </div>
+  <button id="buyTicketsBtn" class="primary-btn">COMPRAR TICKETS</button>
+</div>
+
+
+  <!-- Purchase Form -->
+  <div id="purchaseForm" style="display:none;">
+    <h2>Completa los datos</h2>
+    <form id="orderForm">
+      <label for="fullName">Nombre y Apellido:</label>
+      <input type="text" id="fullName" required />
+
+      <label for="phone">WhatsApp:</label>
+      <input type="tel" id="phone" required />
+
+      <label for="email">Correo Electrónico:</label>
+      <input type="email" id="email" required />
+
+      <input type="hidden" id="totalTickets" />
+      <input type="hidden" id="totalUSD" />
+      <input type="hidden" id="totalVES" />
+
+      <h3>Método de Pago</h3>
+      <div class="payment-methods">
+        <div class="payment-method" data-method="Pago Movil">Pago Movil</div>
+        <div class="payment-method" data-method="Zelle">Zelle</div>
+        <div class="payment-method" data-method="Binance">Binance</div>
+        <div class="payment-method" data-method="Paypal">Paypal</div>
+      </div>
+
+      <div id="paymentDetails" style="display:none;">
+  <h4><span id="selectedMethod"></span></h4>
+    <p id="importeTotal"></p>
+  <div id="bankDetailsContent"> <!-- Bank details will be inserted here --> </div>
+</div>
+
+
+      <div id="uploadProof">
+  <label for="proofFile" class="custom-file-label">Sube tu comprobante:</label>
+  <input type="file" id="proofFile" accept=".jpg,.png,.pdf" required />
+</div>
+
+
+      <button type="button" id="submitOrder">ENVIAR COMPROBANTE</button>
+    </form>
+  </div>
+
+  <!-- Confirmation Popup -->
+  <div id="confirmationPopup" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); align-items:center; justify-content:center;">
+    <div style="background:#fff; padding:20px; border-radius:10px; max-width:300px; margin:auto; text-align:center;">
+      <h2>Gracias!</h2>
+      <p>Su pago ha sido enviado exitosamente. Con fé todo se logra. #Puramelma</p>
+      <button class="closePopup" id="closePopupBtn">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+
+
+<script src="/script.js"></script>
+
+</body>
+</html>
